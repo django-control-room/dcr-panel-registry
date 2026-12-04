@@ -40,7 +40,12 @@ function fetchDownloadStatsForPackage(name: string) {
             previous30Days: rolling.previous?.complete ? rolling.previous.downloads : null,
             allTime: summary.recorded_downloads,
             asOf: rolling.as_of,
-            daily: Array.isArray(rolling.observations) ? rolling.observations : [],
+            // Days before tracking started come back with downloads: null.
+            daily: Array.isArray(rolling.observations)
+              ? rolling.observations.filter(
+                  (day: { downloads: unknown }) => typeof day.downloads === "number",
+                )
+              : [],
           }
         : null,
     );
