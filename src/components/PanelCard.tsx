@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, BadgeCheck } from "lucide-react";
 
 import type { Panel } from "@/data/panels";
 
@@ -34,6 +34,16 @@ export default function PanelCard({
             {item}
           </span>
         ))}
+        {panel.official ? (
+          <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+            <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            DCR
+          </span>
+        ) : (
+          <span className="ml-auto rounded-full border border-border px-2.5 py-1 text-xs text-muted-foreground">
+            Community
+          </span>
+        )}
       </div>
     </Link>
   );

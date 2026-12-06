@@ -52,6 +52,8 @@ export interface Panel {
   docs: string | null;
   highlights: string[];
   maintainer: string;
+  /** Published from the django-control-room GitHub org, so not a self-declared maintainer name. */
+  official: boolean;
   firstRelease: string;
   /** From panels/screenshots/; url is the built, base-aware address. */
   screenshot: { url: string; alt: string } | null;
@@ -122,6 +124,7 @@ export function parsePanelFile(fileName: string, raw: string): Panel {
     docs: data.docs ?? null,
     highlights: data.highlights,
     maintainer: data.maintainer,
+    official: data.repository.startsWith("https://github.com/django-control-room/"),
     firstRelease: data.first_release,
     screenshot,
   };

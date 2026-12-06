@@ -37,6 +37,7 @@ export default function Wishlist() {
       <Seo
         title="Panel wishlist — vote on Django admin panels that don't exist yet"
         description="See the Django admin panels the community wants next, upvote the ones you need, and suggest your own idea."
+        image={`${import.meta.env.BASE_URL}og-image-wishlist.png`}
       />
       <section className="border-b border-border bg-dot-pattern">
         <div className="mx-auto max-w-4xl px-6 py-16 text-center md:py-20">
